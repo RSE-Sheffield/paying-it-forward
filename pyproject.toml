@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paying-it-forward"
+dynamic = ["version"]
+description = "Metrics to measure the creation, reuse, and digital stewardship of research artefacts."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Michael Foster" },
+    { name = "Edwin Brown" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pre-commit",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/RSE-Sheffield/paying-it-forward"
+
+[tool.hatch.version]
+# Version comes from git tags (e.g. v0.2.0).
+source = "vcs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["paying_it_forward"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+# Target Python version is inferred from requires-python.
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "PL",  # pylint
+    "T10", # debugger statements (replaces debug-statements hook)
+    "D",   # pydocstyle
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "PLR2004"]
